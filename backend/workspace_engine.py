@@ -21,7 +21,9 @@ def scaffold_project(project: dict[str, Any], plan: dict[str, Any]) -> dict[str,
     destination = (WORKSPACES / project_id).resolve()
     if destination.parent != WORKSPACES.resolve():
         raise ValueError("Workspace path escaped its parent")
-    destination.mkdir(parents=True, exist_ok=True)
+    if destination.exists():
+        raise FileExistsError("Workspace already exists; existing artifacts will not be overwritten.")
+    destination.mkdir(parents=True, exist_ok=False)
     title = _escape_html(project["name"])
     description = _escape_html(project["brief"][:500])
     html = f"""<!doctype html>
