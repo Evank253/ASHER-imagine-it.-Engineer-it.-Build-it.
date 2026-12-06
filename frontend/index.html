@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10131b">
+  <meta name="description" content="ASHER — Imagine it. Engineer it. Build it.">
+  <title>ASHER — Imagine it. Engineer it. Build it.</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="ASHER home"><span class="brand-mark">A</span><span>ASHER</span></a>
+    <nav><a href="#capabilities">Capabilities</a><a href="#how">How it works</a><a href="#governance">Governance</a></nav>
+    <a class="nav-cta" href="#builder">Start building <span>↗</span></a>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="eyebrow"><span class="pulse"></span> ENGINEERING WORKSPACE <span class="version" id="api-status">CONNECTING</span></div>
+      <h1>Imagine it.<br><span>Engineer it.</span><br>Build it.</h1>
+      <p class="hero-copy">One environment for turning ambitious ideas into engineered projects. Start with a brief. Shape the architecture. Build, test, and decide when it is ready to ship.</p>
+      <a class="primary-button" href="#builder">Create a project <span>→</span></a>
+      <div class="hero-foot"><span>01 / UNIVERSAL ENGINEERING</span><span>HUMAN-DIRECTED · EVIDENCE-LED</span></div>
+      <div class="orb orb-one"></div><div class="orb orb-two"></div>
+    </section>
+
+    <section class="builder-section" id="builder">
+      <div class="section-heading"><div><div class="eyebrow">YOUR WORKSPACE</div><h2>What would you like to build?</h2></div><p>Describe the outcome. ASHER will create a project record and starter plan.</p></div>
+      <form id="project-form" class="prompt-card">
+        <label for="project-name">Project name</label>
+        <input id="project-name" name="name" maxlength="80" minlength="2" placeholder="e.g. My next application" required>
+        <label for="project-brief">Describe your idea</label>
+        <textarea id="project-brief" name="brief" minlength="10" maxlength="5000" rows="5" placeholder="I want to build..." required></textarea>
+        <div class="prompt-bottom"><span>Up to 5,000 characters · Your brief stays in this local backend.</span><button type="submit" id="submit-button">Create project <span>→</span></button></div>
+        <div id="form-message" role="status" aria-live="polite"></div>
+      </form>
+      <div id="created-project" class="result-card hidden"></div>
+      <div class="project-list-wrap"><div class="list-title"><h3>Recent projects</h3><button id="refresh-projects" class="text-button" type="button">Refresh ↻</button></div><div id="project-list" class="project-list"><p class="muted">Loading projects…</p></div></div>
+    </section>
+
+    <section class="capabilities-section" id="capabilities">
+      <div class="eyebrow">A UNIVERSAL ENGINEERING SYSTEM</div><h2>One platform.<br><span>Seventeen divisions.</span></h2>
+      <p class="section-intro">A shared architecture for software, research, games, graphics, spatial experiences, infrastructure, and more. Each division will be developed and verified in stages.</p>
+      <div id="division-grid" class="division-grid"><p class="muted">Loading architecture…</p></div>
+    </section>
+
+    <section class="how-section" id="how">
+      <div class="eyebrow">FROM IDEA TO EVIDENCE</div><h2>Build with a process.<br><span>Not a black box.</span></h2>
+      <div class="steps"><article><b>01</b><h3>Describe</h3><p>Capture the goal, constraints, and intended outcome.</p></article><article><b>02</b><h3>Engineer</h3><p>Plan architecture and develop within an isolated project scope.</p></article><article><b>03</b><h3>Verify</h3><p>Test functionality, inspect security, and preserve evidence.</p></article><article><b>04</b><h3>Choose</h3><p>You decide whether to continue, export, operate, or publish.</p></article></div>
+    </section>
+
+    <section class="governance-section" id="governance"><div class="governance-panel"><div class="eyebrow">FOUNDATIONAL PRINCIPLE</div><h2>BUILD ANYTHING.<br>VERIFY EVERYTHING.<br><span>PUBLISH BY CHOICE.</span></h2><p>Engineering capability does not grant authority. ASHER separates design, build, test, operation, and publication. External human authorization remains the boundary for consequential actions.</p></div></section>
+  </main>
+  <footer><a class="brand" href="/"><span class="brand-mark">A</span><span>ASHER</span></a><span>Automated Superhuman Engineering Runtime · Foundation 0.1.0</span><span>Imagine it. Engineer it. Build it.</span></footer>
+  <script src="/assets/app.js" defer></script>
+</body>
+</html>
