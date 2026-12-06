@@ -174,11 +174,12 @@ def test_generated_api_serves_form_and_static_assets(tmp_path, monkeypatch):
 
 
 def test_generated_application_runtime_end_to_end(tmp_path, monkeypatch):
-    """Start the generated FastAPI app in a child process and exercise its real routes."""
+    """Install generated dependencies in an isolated venv and exercise the generated app."""
     import os
     import shutil
     import subprocess
     import sys
+    import venv
     from backend import workspace_engine
 
     monkeypatch.setattr(workspace_engine, "WORKSPACES", tmp_path / "workspaces")
@@ -186,10 +187,42 @@ def test_generated_application_runtime_end_to_end(tmp_path, monkeypatch):
     workspace_engine.scaffold_project(project, {"tasks": []})
     generated_root = tmp_path / "workspaces" / project["id"]
 
+    # The generated project's own dependency manifest is the runtime source of truth.
+    # httpx is added only as the test driver dependency for FastAPI's TestClient.
+    isolated_env = tmp_path / "generated-app-venv"
+    venv.EnvBuilder(with_pip=True, clear=True).create(isolated_env)
+    if os.name == "nt":
+        venv_python = isolated_env / "Scripts" / "python.exe"
+    else:
+        venv_python = isolated_env / "bin" / "python"
+
+    install = subprocess.run(
+        [
+            str(venv_python), "-m", "pip", "--disable-pip-version-check",
+            "install", "--no-input", "-r", str(generated_root / "requirements.txt"),
+            "httpx",
+        ],
+        cwd=generated_root,
+        capture_output=True,
+        text=True,
+        timeout=180,
+        check=False,
+    )
+    assert install.returncode == 0, install.stdout + install.stderr
+
     smoke_script = """
+import pathlib
+import backend.main
 from fastapi.testclient import TestClient
-from backend.main import app
 from backend.database import DATABASE_PATH
+
+generated_root = pathlib.Path.cwd().resolve()
+imported_backend = pathlib.Path(backend.main.__file__).resolve()
+assert imported_backend.is_relative_to(generated_root), (
+    f"Imported backend.main from {imported_backend}, outside generated workspace "
+    f"{generated_root}"
+)
+app = backend.main.app
 
 with TestClient(app) as client:
     page = client.get("/")
@@ -211,8 +244,10 @@ assert DATABASE_PATH.exists()
 """
     env = os.environ.copy()
     env["PYTHONDONTWRITEBYTECODE"] = "1"
+    # Remove inherited Python path overrides so the generated workspace is imported cleanly.
+    env.pop("PYTHONPATH", None)
     completed = subprocess.run(
-        [sys.executable, "-c", smoke_script],
+        [str(venv_python), "-c", smoke_script],
         cwd=generated_root,
         env=env,
         capture_output=True,
