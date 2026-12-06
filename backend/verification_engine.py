@@ -12,7 +12,7 @@ REQUIRED = {
     "project.json",
     "README.md",
     "assets/styles.css",
-    "assets/app.js",
+    "assets/app.js",\n    "backend/__init__.py",\n    "backend/main.py",\n    "backend/database.py",\n    "requirements.txt",
 }
 
 
