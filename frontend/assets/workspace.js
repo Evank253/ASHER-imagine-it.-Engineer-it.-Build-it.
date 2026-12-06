@@ -1,4 +1,4 @@
-const $ = (s) => document.querySelector(s);
+const $ = (s) => document.querySelector(s);\nconst projectFromUrl = new URLSearchParams(window.location.search).get("project");\nif (projectFromUrl && /^[a-f0-9]{32}$/.test(projectFromUrl)) $("#project-id").value = projectFromUrl;
 async function request(path, options={}) {
   const response=await fetch(path,{headers:{"Content-Type":"application/json"},...options});
   const data=await response.json().catch(()=>({}));
