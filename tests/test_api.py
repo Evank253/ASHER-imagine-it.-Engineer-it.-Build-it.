@@ -86,12 +86,12 @@ def test_scaffold_and_structural_verification(tmp_path, monkeypatch):
     )
     assert scaffold_response.status_code == 200
     scaffold = scaffold_response.json()
-    assert scaffold["files_written"] == 8
+    assert scaffold["files_written"] == 9
     verification = client.post(f"/api/projects/{project['id']}/verify")
     assert verification.status_code == 200
     assert verification.json()["status"] == "PASS_STRUCTURAL_ONLY"
     assert verification.json()["publication_authorized"] is False
-    assert len(verification.json()["files"]) == 8
+    assert len(verification.json()["files"]) == 9
 
 def test_workspace_route_and_assets():
     assert client.get("/workspace").status_code == 200
@@ -144,7 +144,7 @@ def test_generated_full_stack_sources_are_parseable(tmp_path, monkeypatch):
     project = make_project()
     result = workspace_engine.scaffold_project(project, {"tasks": []})
     root = tmp_path / project["id"]
-    assert result["files_written"] == 8
+    assert result["files_written"] == 9
     for source in (root / "backend").glob("*.py"):
         ast.parse(source.read_text(encoding="utf-8"))
     spec = json.loads((root / "project.json").read_text(encoding="utf-8"))
