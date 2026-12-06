@@ -39,8 +39,8 @@ def scaffold_project(project: dict[str, Any], plan: dict[str, Any]) -> dict[str,
     if destination.exists(): raise FileExistsError("Workspace already exists; existing artifacts will not be overwritten.")
     generated = _website_template(project)
     specification = {"project_id": project_id, "name": project["name"], "brief": project["brief"], "template": "responsive_static_website", "engineering_plan": plan, "status": "SCAFFOLDED_NOT_BUILT", "runtime_execution": False, "external_connections_authorized": False, "deployment_authorized": False, "publication_authorized": False}
-    generated["project.json"] = json.dumps(specification, indent=2, ensure_ascii=False) + "\\n"
-    generated["README.md"] = f"# {project[chr(110)+chr(97)+chr(109)+chr(101)]}\\n\\nASHER multi-file website starter.\\n\\nOpen index.html in a browser to preview. No backend, database, authentication, external integration, security certification, or deployment is included.\\n"
+    generated["project.json"] = json.dumps(specification, indent=2, ensure_ascii=False) + "\n"
+    generated["README.md"] = f"# {project["name"]}\n\nASHER multi-file website starter.\n\nOpen index.html in a browser to preview. No backend, database, authentication, external integration, security certification, or deployment is included.\n"
     destination.mkdir(parents=True, exist_ok=False)
     for relative, text in generated.items():
         target = destination / relative
