@@ -32,6 +32,10 @@ class ProjectRequest(BaseModel):
     brief: str = Field(min_length=10, max_length=5000)
 
 
+class BriefRequest(BaseModel):
+    brief: str = Field(min_length=10, max_length=5000)
+
+
 @app.get("/", include_in_schema=False)
 def home():
     return FileResponse(FRONTEND_DIR / "index.html")
@@ -71,25 +75,26 @@ def project(project_id: str):
 
 
 @app.post("/api/projects/{project_id}/engineering-plan")
-def engineering_plan(project_id: str):
+def engineering_plan(project_id: str, payload: BriefRequest):
     record = get_project(project_id)
     if record is None:
         raise HTTPException(status_code=404, detail="Project not found")
-    screening = screen_brief(record["brief"])
-    plan = create_engineering_plan(record["name"], record["brief"])
+    screening = screen_brief(payload.brief)
+    plan = create_engineering_plan(record["name"], payload.brief)
     return {"project_id": project_id, "engineering_plan": plan, "security_screen": screening}
 
 
 @app.post("/api/projects/{project_id}/scaffold")
-def scaffold(project_id: str):
+def scaffold(project_id: str, payload: BriefRequest):
     record = get_project(project_id)
     if record is None:
         raise HTTPException(status_code=404, detail="Project not found")
-    screening = screen_brief(record["brief"])
+    screening = screen_brief(payload.brief)
     if screening["status"] == "REVIEW_REQUIRED":
         raise HTTPException(status_code=409, detail={"message":"Brief flagged for human review; scaffold generation blocked.","security_screen":screening})
-    plan = create_engineering_plan(record["name"], record["brief"])
-    return scaffold_project(record, plan)
+    scoped_record = {**record, "brief": payload.brief}
+    plan = create_engineering_plan(record["name"], payload.brief)
+    return scaffold_project(scoped_record, plan)
 
 
 @app.post("/api/projects/{project_id}/verify")
