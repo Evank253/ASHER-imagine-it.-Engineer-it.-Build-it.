@@ -130,11 +130,11 @@ def test_workspace_contains_multiple_frontend_files(tmp_path, monkeypatch):
     project = make_project()
     result = workspace_engine.scaffold_project(project, {"tasks": []})
     root = tmp_path / project["id"]
-    assert result["files_written"] == 5
+    assert result["files_written"] == 9
     assert (root / "index.html").is_file()
     assert (root / "assets" / "styles.css").is_file()
     assert (root / "assets" / "app.js").is_file()
-    assert (root / "project.json").is_file()
+    assert (root / "project.json").is_file()\n    assert (root / "backend" / "main.py").is_file()\n    assert (root / "backend" / "database.py").is_file()\n    assert (root / "requirements.txt").is_file()
 
 def test_generated_full_stack_sources_are_parseable(tmp_path, monkeypatch):
     import ast
@@ -152,3 +152,19 @@ def test_generated_full_stack_sources_are_parseable(tmp_path, monkeypatch):
     assert (root / "backend" / "database.py").is_file()
     assert (root / "backend" / "main.py").is_file()
     assert (root / "requirements.txt").is_file()
+
+def test_generated_api_serves_form_and_static_assets(tmp_path, monkeypatch):
+    import ast
+    from backend import workspace_engine
+    monkeypatch.setattr(workspace_engine, "WORKSPACES", tmp_path)
+    project = make_project()
+    workspace_engine.scaffold_project(project, {"tasks": []})
+    root = tmp_path / project["id"]
+    source = (root / "backend" / "main.py").read_text(encoding="utf-8")
+    ast.parse(source)
+    assert '@app.get("/", include_in_schema=False)' in source
+    assert 'app.mount("/assets"' in source
+    page = (root / "index.html").read_text(encoding="utf-8")
+    script = (root / "assets" / "app.js").read_text(encoding="utf-8")
+    assert 'id="inquiry-form"' in page
+    assert 'fetch("/api/inquiries"' in script
