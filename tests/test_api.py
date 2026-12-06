@@ -90,7 +90,8 @@ def test_scaffold_and_structural_verification(tmp_path, monkeypatch):
     verification = client.post(f"/api/projects/{project['id']}/verify")
     assert verification.status_code == 200
     assert verification.json()["status"] == "PASS_STRUCTURAL_ONLY"
-    assert verification.json()["publication_authorized"] is False\n    assert len(verification.json()["files"]) == 5
+    assert verification.json()["publication_authorized"] is False
+    assert len(verification.json()["files"]) == 5
 
 def test_workspace_route_and_assets():
     assert client.get("/workspace").status_code == 200
