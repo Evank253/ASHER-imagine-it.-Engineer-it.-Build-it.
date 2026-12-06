@@ -86,12 +86,12 @@ def test_scaffold_and_structural_verification(tmp_path, monkeypatch):
     )
     assert scaffold_response.status_code == 200
     scaffold = scaffold_response.json()
-    assert scaffold["files_written"] == 5
+    assert scaffold["files_written"] == 8
     verification = client.post(f"/api/projects/{project['id']}/verify")
     assert verification.status_code == 200
     assert verification.json()["status"] == "PASS_STRUCTURAL_ONLY"
     assert verification.json()["publication_authorized"] is False
-    assert len(verification.json()["files"]) == 5
+    assert len(verification.json()["files"]) == 8
 
 def test_workspace_route_and_assets():
     assert client.get("/workspace").status_code == 200
@@ -135,3 +135,20 @@ def test_workspace_contains_multiple_frontend_files(tmp_path, monkeypatch):
     assert (root / "assets" / "styles.css").is_file()
     assert (root / "assets" / "app.js").is_file()
     assert (root / "project.json").is_file()
+
+def test_generated_full_stack_sources_are_parseable(tmp_path, monkeypatch):
+    import ast
+    import json
+    from backend import workspace_engine
+    monkeypatch.setattr(workspace_engine, "WORKSPACES", tmp_path)
+    project = make_project()
+    result = workspace_engine.scaffold_project(project, {"tasks": []})
+    root = tmp_path / project["id"]
+    assert result["files_written"] == 8
+    for source in (root / "backend").glob("*.py"):
+        ast.parse(source.read_text(encoding="utf-8"))
+    spec = json.loads((root / "project.json").read_text(encoding="utf-8"))
+    assert spec["deployment_authorized"] is False
+    assert (root / "backend" / "database.py").is_file()
+    assert (root / "backend" / "main.py").is_file()
+    assert (root / "requirements.txt").is_file()
