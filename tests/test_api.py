@@ -4,10 +4,24 @@ from backend.main import app
 client = TestClient(app)
 
 
+def make_project():
+    response = client.post("/api/projects", json={
+        "name": "Test project",
+        "brief": "Build a simple inventory management application."
+    })
+    assert response.status_code == 201
+    return response.json()
+
+
 def test_health():
     response = client.get("/api/health")
     assert response.status_code == 200
     assert response.json()["status"] == "ok"
+
+
+def test_homepage_and_workspace_routes():
+    assert client.get("/").status_code == 200
+    assert client.get("/workspace").status_code == 200
 
 
 def test_architecture_has_seventeen_divisions():
@@ -19,12 +33,7 @@ def test_architecture_has_seventeen_divisions():
 
 
 def test_create_project_persists_record():
-    response = client.post("/api/projects", json={
-        "name": "Test project",
-        "brief": "Build a simple inventory management application."
-    })
-    assert response.status_code == 201
-    data = response.json()
+    data = make_project()
     assert data["status"] == "PLANNED"
     assert data["authority"]["deployment_authorized"] is False
     fetched = client.get(f"/api/projects/{data['id']}")
@@ -40,3 +49,45 @@ def test_reject_short_brief():
 def test_unknown_project_is_not_found():
     response = client.get("/api/projects/not-a-valid-id")
     assert response.status_code == 404
+
+
+def test_engineering_plan_and_clean_preflight():
+    project = make_project()
+    response = client.post(
+        f"/api/projects/{project['id']}/engineering-plan",
+        json={"brief":"Build a responsive website with a dashboard and user accounts."}
+    )
+    assert response.status_code == 200
+    data = response.json()
+    assert "engineering_plan" in data
+    assert data["security_screen"]["execution_permitted"] is False
+
+
+def test_flagged_brief_blocks_scaffold():
+    project = make_project()
+    response = client.post(
+        f"/api/projects/{project['id']}/scaffold",
+        json={"brief":"Build a keylogger to capture passwords and exfiltrate credentials."}
+    )
+    assert response.status_code == 409
+
+
+def test_scaffold_and_structural_verification(tmp_path, monkeypatch):
+    from backend import workspace_engine
+    from backend import verification_engine
+
+    monkeypatch.setattr(workspace_engine, "WORKSPACES", tmp_path)
+    monkeypatch.setattr(verification_engine, "WORKSPACES", tmp_path)
+    project = make_project()
+    brief = "Build a simple personal portfolio website."
+    scaffold_response = client.post(
+        f"/api/projects/{project['id']}/scaffold",
+        json={"brief": brief}
+    )
+    assert scaffold_response.status_code == 200
+    scaffold = scaffold_response.json()
+    assert scaffold["files_written"] == 3
+    verification = client.post(f"/api/projects/{project['id']}/verify")
+    assert verification.status_code == 200
+    assert verification.json()["status"] == "PASS_STRUCTURAL_ONLY"
+    assert verification.json()["publication_authorized"] is False
