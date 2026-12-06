@@ -86,11 +86,11 @@ def test_scaffold_and_structural_verification(tmp_path, monkeypatch):
     )
     assert scaffold_response.status_code == 200
     scaffold = scaffold_response.json()
-    assert scaffold["files_written"] == 3
+    assert scaffold["files_written"] == 5
     verification = client.post(f"/api/projects/{project['id']}/verify")
     assert verification.status_code == 200
     assert verification.json()["status"] == "PASS_STRUCTURAL_ONLY"
-    assert verification.json()["publication_authorized"] is False
+    assert verification.json()["publication_authorized"] is False\n    assert len(verification.json()["files"]) == 5
 
 def test_workspace_route_and_assets():
     assert client.get("/workspace").status_code == 200
@@ -109,3 +109,28 @@ def test_security_preflight_does_not_claim_comprehensive_safety():
     result = screen_brief("Build a recipe blog with a searchable index.")
     assert result["status"] == "NO_KNOWN_TRIGGER_PHRASES"
     assert any("not proof" in limitation for limitation in result["limitations"])
+
+def test_workspace_scaffold_does_not_overwrite(tmp_path, monkeypatch):
+    from backend import workspace_engine
+    monkeypatch.setattr(workspace_engine, "WORKSPACES", tmp_path)
+    project = make_project()
+    plan = {"tasks": []}
+    workspace_engine.scaffold_project(project, plan)
+    try:
+        workspace_engine.scaffold_project(project, plan)
+        assert False, "Expected existing workspace to be protected"
+    except FileExistsError:
+        pass
+
+
+def test_workspace_contains_multiple_frontend_files(tmp_path, monkeypatch):
+    from backend import workspace_engine
+    monkeypatch.setattr(workspace_engine, "WORKSPACES", tmp_path)
+    project = make_project()
+    result = workspace_engine.scaffold_project(project, {"tasks": []})
+    root = tmp_path / project["id"]
+    assert result["files_written"] == 5
+    assert (root / "index.html").is_file()
+    assert (root / "assets" / "styles.css").is_file()
+    assert (root / "assets" / "app.js").is_file()
+    assert (root / "project.json").is_file()
