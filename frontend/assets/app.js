@@ -73,7 +73,7 @@ $("#project-form").addEventListener("submit", async (event) => {
         brief: $("#project-brief").value
       })
     });
-    created.innerHTML = `<strong>Project created: ${escapeHtml(project.name)}</strong><p>Project ID: ${escapeHtml(project.id)}</p><p>Status: ${escapeHtml(project.status)}. A starter plan is ready. No code has been executed and no deployment has been authorized.</p>`;
+    created.innerHTML = `<strong>Project created: ${escapeHtml(project.name)}</strong><p>Project ID: ${escapeHtml(project.id)}</p><p>Status: ${escapeHtml(project.status)}. No code has been executed and no deployment has been authorized.</p><a class="primary-button" href="/workspace?project=${encodeURIComponent(project.id)}">Open engineering workspace →</a>`;
     created.classList.remove("hidden");
     $("#project-form").reset();
     await loadProjects();
