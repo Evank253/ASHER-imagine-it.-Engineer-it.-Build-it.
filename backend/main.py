@@ -94,7 +94,10 @@ def scaffold(project_id: str, payload: BriefRequest):
         raise HTTPException(status_code=409, detail={"message":"Brief flagged for human review; scaffold generation blocked.","security_screen":screening})
     scoped_record = {**record, "brief": payload.brief}
     plan = create_engineering_plan(record["name"], payload.brief)
-    return scaffold_project(scoped_record, plan)
+    try:
+        return scaffold_project(scoped_record, plan)
+    except FileExistsError as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
 
 
 @app.post("/api/projects/{project_id}/verify")
