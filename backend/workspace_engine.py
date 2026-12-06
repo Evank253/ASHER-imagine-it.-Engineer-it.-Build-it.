@@ -112,7 +112,7 @@ def health():
 
 @app.post("/api/inquiries", status_code=201)
 def create_inquiry(payload: InquiryInput):
-    if not re.fullmatch(r"[^@\\s]+@[^@\\s]+\\.[^@\\s]+", payload.email):
+    if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", payload.email):
         raise HTTPException(status_code=422, detail="A valid email address is required.")
     inquiry_id = save_inquiry(payload.name, payload.email, payload.message)
     return {"id": inquiry_id, "status": "received"}
