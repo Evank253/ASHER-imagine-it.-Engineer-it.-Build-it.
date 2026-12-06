@@ -171,3 +171,62 @@ def test_generated_api_serves_form_and_static_assets(tmp_path, monkeypatch):
     script = (root / "assets" / "app.js").read_text(encoding="utf-8")
     assert 'id="inquiry-form"' in page
     assert 'fetch("/api/inquiries"' in script
+
+
+def test_generated_application_runtime_end_to_end(tmp_path, monkeypatch):
+    """Start the generated FastAPI app in a child process and exercise its real routes."""
+    import os
+    import shutil
+    import subprocess
+    import sys
+    from backend import workspace_engine
+
+    monkeypatch.setattr(workspace_engine, "WORKSPACES", tmp_path / "workspaces")
+    project = make_project()
+    workspace_engine.scaffold_project(project, {"tasks": []})
+    generated_root = tmp_path / "workspaces" / project["id"]
+
+    smoke_script = """
+from fastapi.testclient import TestClient
+from backend.main import app
+from backend.database import DATABASE_PATH
+
+with TestClient(app) as client:
+    page = client.get("/")
+    assert page.status_code == 200
+    assert 'id="inquiry-form"' in page.text
+    assert client.get("/assets/styles.css").status_code == 200
+    assert client.get("/assets/app.js").status_code == 200
+    assert client.get("/api/health").json() == {"status": "ok"}
+    invalid = client.post("/api/inquiries", json={
+        "name": "CI", "email": "not-an-email", "message": "test"
+    })
+    assert invalid.status_code == 422
+    created = client.post("/api/inquiries", json={
+        "name": "CI", "email": "ci@example.com", "message": "runtime smoke"
+    })
+    assert created.status_code == 201, created.text
+    assert created.json()["status"] == "received"
+assert DATABASE_PATH.exists()
+"""
+    env = os.environ.copy()
+    env["PYTHONDONTWRITEBYTECODE"] = "1"
+    completed = subprocess.run(
+        [sys.executable, "-c", smoke_script],
+        cwd=generated_root,
+        env=env,
+        capture_output=True,
+        text=True,
+        timeout=30,
+        check=False,
+    )
+    assert completed.returncode == 0, completed.stdout + completed.stderr
+
+    # Catch malformed generated JavaScript before a browser test is attempted.
+    node = shutil.which("node")
+    if node:
+        checked = subprocess.run(
+            [node, "--check", str(generated_root / "assets" / "app.js")],
+            capture_output=True, text=True, timeout=10, check=False,
+        )
+        assert checked.returncode == 0, checked.stdout + checked.stderr
