@@ -134,7 +134,10 @@ def test_workspace_contains_multiple_frontend_files(tmp_path, monkeypatch):
     assert (root / "index.html").is_file()
     assert (root / "assets" / "styles.css").is_file()
     assert (root / "assets" / "app.js").is_file()
-    assert (root / "project.json").is_file()\n    assert (root / "backend" / "main.py").is_file()\n    assert (root / "backend" / "database.py").is_file()\n    assert (root / "requirements.txt").is_file()
+    assert (root / "project.json").is_file()
+    assert (root / "backend" / "main.py").is_file()
+    assert (root / "backend" / "database.py").is_file()
+    assert (root / "requirements.txt").is_file()
 
 def test_generated_full_stack_sources_are_parseable(tmp_path, monkeypatch):
     import ast
