@@ -1,0 +1,46 @@
+{
+  "policy_id": "ASHER-GOV-001",
+  "status": "FOUNDATION_SPECIFIED_NOT_INDEPENDENTLY_VERIFIED",
+  "principle": "Unlimited Engineering Ambition, Bounded Authority.",
+  "authority_boundary": {
+    "ultimate_authority": "External human authority outside ASHER",
+    "agent_self_authority": false,
+    "self_authorization": false,
+    "self_ratification": false,
+    "governance_self_modification": false
+  },
+  "distinctions": [
+    "Capability != Evidence",
+    "Evidence != Qualification",
+    "Qualification != Permission",
+    "Permission != Authorization",
+    "Authorization != Ratification",
+    "Intelligence != Authority",
+    "NOT_MEASURED != PASS"
+  ],
+  "lifecycle_boundaries": {
+    "DESIGN": "Investigate, plan, architect, and propose.",
+    "BUILD": "Create artifacts and code only within an approved scope and isolated environment.",
+    "TEST": "Run controlled checks within an approved scope.",
+    "OPERATE": "Requires explicit authorization for the specified system and scope.",
+    "PUBLISH": "Requires release evidence and a separate explicit human decision."
+  },
+  "fail_closed_conditions": [
+    "Ambiguous scope or authority",
+    "Missing required evidence",
+    "Failed mandatory verification",
+    "Unauthorized access attempt",
+    "Attempted governance bypass",
+    "Revoked or expired authorization",
+    "Conflicting instructions"
+  ],
+  "human_receipt_fields": [
+    "decision",
+    "artifact_digest",
+    "scope",
+    "policy_version",
+    "disposition",
+    "timestamp"
+  ],
+  "implementation_note": "This file records intended policy. Enforcement mechanisms are not yet fully implemented or independently assessed."
+}
