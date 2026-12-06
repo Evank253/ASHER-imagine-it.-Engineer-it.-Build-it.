@@ -159,8 +159,8 @@ def scaffold_project(project: dict[str, Any], plan: dict[str, Any]) -> dict[str,
         "## Local setup\n\n"
         "Create a virtual environment, install requirements.txt, then run "
         "uvicorn backend.main:app --reload from this directory.\n\n"
-        "Open index.html separately for the static frontend preview. The sample API "
-        "does not yet connect the browser form to the backend.\n\n"
+        "Run the API with uvicorn backend.main:app --reload, then open http://127.0.0.1:8000/. "
+        "The generated inquiry form posts to the local API and stores submissions in SQLite.\n\n"
         "Review authentication, authorization, privacy, validation, rate limits, "
         "backups, and deployment configuration before production use.\n"
     )
