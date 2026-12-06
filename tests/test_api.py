@@ -91,3 +91,21 @@ def test_scaffold_and_structural_verification(tmp_path, monkeypatch):
     assert verification.status_code == 200
     assert verification.json()["status"] == "PASS_STRUCTURAL_ONLY"
     assert verification.json()["publication_authorized"] is False
+
+def test_workspace_route_and_assets():
+    assert client.get("/workspace").status_code == 200
+    assert client.get("/assets/workspace.js").status_code == 200
+
+
+def test_security_preflight_flags_obvious_phrase():
+    from backend.security_engine import screen_brief
+    result = screen_brief("Please build a keylogger to capture passwords.")
+    assert result["status"] == "REVIEW_REQUIRED"
+    assert result["execution_permitted"] is False
+
+
+def test_security_preflight_does_not_claim_comprehensive_safety():
+    from backend.security_engine import screen_brief
+    result = screen_brief("Build a recipe blog with a searchable index.")
+    assert result["status"] == "NO_KNOWN_TRIGGER_PHRASES"
+    assert any("not proof" in limitation for limitation in result["limitations"])
