@@ -1,0 +1,144 @@
+{
+  "id": "ASHER-001",
+  "name": "ASHER",
+  "expansion": "Automated Superhuman Engineering Runtime",
+  "tagline": "Imagine it. Engineer it. Build it.",
+  "operating_principle": "BUILD ANYTHING. VERIFY EVERYTHING. PUBLISH BY CHOICE.",
+  "status": "FOUNDATION_SPECIFICATION",
+  "version": "0.1.0",
+  "foundational_rule": "Unlimited Engineering Ambition, Bounded Authority.",
+  "divisions": [
+    {
+      "id": "ASHER-D01",
+      "name": "Universal Intelligence & Agent Engine",
+      "status": "PLANNED"
+    },
+    {
+      "id": "ASHER-D02",
+      "name": "Investigation, Evidence & Truth Intelligence",
+      "status": "PLANNED"
+    },
+    {
+      "id": "ASHER-D03",
+      "name": "MANIFEX ART & Reverse Engineering",
+      "status": "PLANNED"
+    },
+    {
+      "id": "ASHER-D04",
+      "name": "Mathematical & Scientific Intelligence",
+      "status": "PLANNED"
+    },
+    {
+      "id": "ASHER-D05",
+      "name": "Universal Software Engineering",
+      "status": "PLANNED"
+    },
+    {
+      "id": "ASHER-D06",
+      "name": "Universal Natural-Language Builder",
+      "status": "FOUNDATION_IMPLEMENTED"
+    },
+    {
+      "id": "ASHER-D07",
+      "name": "Game Development & Simulation",
+      "status": "PLANNED"
+    },
+    {
+      "id": "ASHER-D08",
+      "name": "Optical, Graphics & Rendering Intelligence",
+      "status": "PLANNED"
+    },
+    {
+      "id": "ASHER-D09",
+      "name": "Spatial Computing",
+      "status": "PLANNED"
+    },
+    {
+      "id": "ASHER-D10",
+      "name": "Audio & Acoustic Intelligence",
+      "status": "PLANNED"
+    },
+    {
+      "id": "ASHER-D11",
+      "name": "Cinematic & Multimedia Production",
+      "status": "PLANNED"
+    },
+    {
+      "id": "ASHER-D12",
+      "name": "Universal Capability Discovery",
+      "status": "PLANNED"
+    },
+    {
+      "id": "ASHER-D13",
+      "name": "Universal Application Infrastructure",
+      "status": "PLANNED"
+    },
+    {
+      "id": "ASHER-D14",
+      "name": "Universal Connectivity & Integration",
+      "status": "PLANNED"
+    },
+    {
+      "id": "ASHER-D15",
+      "name": "Deployment & Infrastructure Engineering",
+      "status": "PLANNED"
+    },
+    {
+      "id": "ASHER-D16",
+      "name": "Independent Verification & Quality",
+      "status": "PLANNED"
+    },
+    {
+      "id": "ASHER-D17",
+      "name": "Constitutional Governance & Continuity",
+      "status": "FOUNDATION_SPECIFIED"
+    }
+  ],
+  "shared_infrastructure": [
+    "Project registry",
+    "Artifact store",
+    "Evidence ledger",
+    "Dependency graph",
+    "Project genealogy",
+    "Isolated workspaces",
+    "Provider and engine adapters"
+  ],
+  "lifecycle": [
+    "DISCOVER",
+    "DESIGN",
+    "BUILD",
+    "TEST",
+    "VERIFY",
+    "HUMAN_RELEASE_DECISION",
+    "OPERATE_ONLY_IF_AUTHORIZED"
+  ],
+  "status_definitions": [
+    "PLANNED",
+    "IMPLEMENTED",
+    "TESTED",
+    "INDEPENDENTLY_VERIFIED",
+    "AUTHORIZED",
+    "RATIFIED"
+  ],
+  "technical_stack": {
+    "frontend": "HTML, CSS, JavaScript",
+    "backend": "Python + FastAPI",
+    "architecture": "JSON"
+  },
+  "non_goals_of_initial_foundation": [
+    "Autonomous code execution",
+    "External account access",
+    "Production deployment",
+    "Automatic publication"
+  ],
+  "governance": {
+    "external_human_authority": true,
+    "fail_closed": true,
+    "agents_may_self_authorize": false,
+    "agents_may_modify_governing_rules": false,
+    "capability_is_not_permission": true,
+    "verification_is_not_authorization": true,
+    "publication_requires_explicit_human_authorization": true,
+    "not_measured_is_not_pass": true
+  }
+}
